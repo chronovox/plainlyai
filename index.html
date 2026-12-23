@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free guides, setups and prompts | Plainly AI</title>
+<meta name="description" content="Free AI guides, setups and prompts from our videos.">
+<style>
+:root{--ink:#17213F;--soft:#5A6787;--line:#DDE4F3;--bg:#F4F6FB;--card:#fff;--accent:#2F5BFF;--accent-ink:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#EEF2FC;--soft:#A9B5D3;--line:#2B3860;--bg:#0E1530;--card:#17213F;--accent:#8CA5FF;--accent-ink:#0E1530}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main,footer{max-width:680px;margin:0 auto;padding:28px 20px}
+h1{font-size:clamp(28px,8vw,40px);line-height:1.12;letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
+h2{font-size:22px;line-height:1.25;margin:44px 0 6px}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.name{font-weight:700;text-decoration:none;color:var(--ink)}
+.need,.note{color:var(--soft)}
+.need{border-left:3px solid var(--accent);padding-left:14px;margin:18px 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.prompt{background:var(--bg);border-radius:10px;padding:14px;margin:12px 0;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+button{font:inherit;font-weight:600;line-height:1;min-height:46px;padding:0 20px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+ol,ul{padding-left:22px;margin:8px 0 14px}li{margin:5px 0}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+<a class="name" href="./">Plainly AI</a>
+<h1>Free guides, setups and prompts</h1>
+<p>Everything we promise in our videos, open to everyone.</p>
+<article><h3><a href="phone-widgets/">10 phone widgets to ask Claude for</a></h3><p>Ten prompts to copy, how to put the widget on your phone, and how to fix one that comes out wrong.</p></article>
+</main>
+<footer>
+<p>One AI tip a day: <a href="https://www.instagram.com/plainlyaitips/">Instagram</a> · <a href="https://www.youtube.com/@plainlyaitips">YouTube</a></p>
+<p>Independent, not affiliated with any AI company. This page sets no cookies and collects no email addresses.</p>
+</footer>
+<script>
+document.querySelectorAll('button[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+var p=b.parentNode.querySelector('.prompt');function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy'},1800)}
+function pick(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+if(navigator.clipboard){navigator.clipboard.writeText(p.textContent).then(function(){done('Copied')},function(){pick();done('Selected')})}else{pick();done('Selected')}
+})});
+</script>
+</body>
+</html>
