@@ -5,78 +5,442 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10 animation styles to copy | Plainly AI</title>
 <meta name="description" content="The prompts behind our ten looks, ten rooms to match, and how to make a character walk.">
+<meta name="theme-color" content="#0b0e13">
 <style>
-:root{--ink:#17213F;--soft:#5A6787;--line:#DDE4F3;--bg:#F4F6FB;--card:#fff;--accent:#2F5BFF;--accent-ink:#fff}
-@media(prefers-color-scheme:dark){:root{--ink:#EEF2FC;--soft:#A9B5D3;--line:#2B3860;--bg:#0E1530;--card:#17213F;--accent:#8CA5FF;--accent-ink:#0E1530}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-main,footer{max-width:680px;margin:0 auto;padding:28px 20px}
-h1{font-size:clamp(28px,8vw,40px);line-height:1.12;letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
-h2{font-size:22px;line-height:1.25;margin:44px 0 6px}
-h3{font-size:18px;margin:0 0 4px}
-p{margin:0 0 12px}
-a{color:var(--accent)}
-.name{font-weight:700;text-decoration:none;color:var(--ink)}
-.need,.note{color:var(--soft)}
-.need{border-left:3px solid var(--accent);padding-left:14px;margin:18px 0}
-article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
-.prompt{background:var(--bg);border-radius:10px;padding:14px;margin:12px 0;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
-button{font:inherit;font-weight:600;line-height:1;min-height:46px;padding:0 20px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-ol,ul{padding-left:22px;margin:8px 0 14px}li{margin:5px 0}
-footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;margin-top:30px}
+@font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{color-scheme:dark;--bg:#0b0e13;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--body:rgba(245,242,238,.86);--mute:rgba(245,242,238,.66);--ac:#d97757;--rgb:217,119,87;--grad:linear-gradient(135deg,#c4603f,#e08a6c);--panel:#efeeea;--head:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--bg);color:var(--body);font:18px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 50% at 15% 0,rgba(28,74,82,.55),transparent 70%),radial-gradient(80% 45% at 100% 100%,rgba(var(--rgb),.17),transparent 70%)}
+a{color:inherit}
+.wide{max-width:1040px;margin:auto;padding:0 20px}.wrap{max-width:720px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);color:#fff;text-wrap:balance}
+h1{font-size:clamp(38px,9.6vw,72px);font-weight:800;letter-spacing:-.035em;line-height:1.08;text-align:center}
+.guide h1{font-size:clamp(32px,7.4vw,52px)}
+h2{font-size:clamp(25px,5.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.18}
+h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.o{color:var(--ac)}
+.mark{display:inline-flex;align-items:center;gap:11px;font:800 19px/1 var(--head);letter-spacing:-.02em;color:#fff;text-decoration:none;padding:20px 0}
+.mark img,.mark i{width:40px;height:40px;border-radius:50%}
+.mark img{border:2px solid #fff}
+.mark i{background:var(--grad);display:grid;place-items:center;color:var(--bg);font:800 18px/1 var(--head)}
+.hero{padding:36px 0 0;text-align:center}
+.lead{text-wrap:balance;font-size:19px;max-width:33em;margin:18px auto 0;text-align:center}.lead p+p{margin-top:10px;font-size:16.5px;color:var(--mute)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:620px;margin:30px auto 0}
+.three div{padding:12px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;font:800 clamp(22px,6vw,30px)/1.35 var(--head);letter-spacing:-.03em;color:var(--ac)}.three span{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
+.wall{overflow:hidden;margin-top:34px;padding:24px 0;background:var(--panel);border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.wall div{display:flex;width:max-content;animation:slide 60s linear infinite}.wall img{display:block;width:118px;height:210px;margin-right:14px;object-fit:cover;border-radius:9px;box-shadow:0 3px 9px rgba(0,0,0,.2)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.cards{display:grid;gap:14px;padding-top:44px}
+.gd{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start;padding:26px 24px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-decoration:none;transition:border-color .2s,background .2s}
+.gd:hover{border-color:rgba(var(--rgb),.6);background:rgba(255,255,255,.07)}
+.num{font:800 60px/1 var(--head);letter-spacing:-.05em;color:var(--ac)}
+.gd h2{font-size:clamp(21px,4.6vw,27px)}.gd p{color:var(--mute);margin-top:6px}
+.go{display:inline-block;margin-top:16px;padding:9px 18px;border-radius:99px;background:#fff;font:700 15.5px/1.4 var(--head);color:var(--bg)}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:32px 0 0;padding:0;list-style:none}.jump li{margin:0;padding:0}
+.jump a{display:block;padding:10px 17px;border-radius:99px;border:1px solid rgba(var(--rgb),.4);background:rgba(var(--rgb),.1);color:#fff;font-size:15.5px;font-weight:500;line-height:1.35;text-decoration:none}.jump a:hover{background:rgba(var(--rgb),.22)}
+.need{margin-top:30px;padding:18px 20px;border-radius:16px;background:var(--panel);color:#15171a}
+section{padding-top:60px}section>h2{margin-bottom:10px}
+.note{color:var(--mute)}
+article{margin-top:18px;padding:22px 20px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}article p{margin-top:6px;color:var(--mute)}
+.prompt{margin-top:14px;padding:18px;border-radius:14px;background:#06080b;border:1px solid var(--line);color:#f1efec;font-size:16.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.prompt.cut{max-height:290px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+button{display:block;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;background:var(--grad);color:var(--bg);font:800 18px/1 var(--head);cursor:pointer}button:hover{filter:brightness(1.1)}
+button.more{min-height:44px;margin-top:8px;background:none;color:#fff;font:700 15.5px/1 var(--head);text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:5px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ul{padding-left:24px;margin-top:12px}li{margin-top:9px;padding-left:4px}li::marker{color:var(--ac)}
+ol{list-style:none;counter-reset:n;margin-top:16px}ol li{position:relative;counter-increment:n;margin-top:12px;padding:2px 0 0 46px}ol li:before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;font:800 15px/1 var(--head)}
+section a{color:#fff;text-decoration-color:var(--ac);text-underline-offset:4px}
+footer{margin-top:84px;padding:26px 0 44px;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}footer p{margin-top:8px;max-width:44em}footer .mark{padding:0 0 6px}footer p a{color:#fff}
+@media(max-width:520px){.gd{grid-template-columns:62px 1fr;gap:12px;padding:22px 18px}.num{font-size:42px}.wall img{width:92px;height:164px;margin-right:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wall div{animation:none}}
 </style>
 </head>
-<body>
-<main>
-<a class="name" href="../">Plainly AI</a>
-<h1>10 animation styles to copy</h1>
-<p>Each prompt gives one look. Use them on your own character, one step at a time.</p>
-<p>Steps 1 to 3 are the prompts we used for the video, with our professor taken out so you can put in your own character. We have not run these changed versions, and results differ from one try to the next.</p>
+<body class="guide">
+<header class="wide"><a class="mark" href="../"><img src="../media/photo.jpg" alt="" width="40" height="40">Plainly AI</a><div class="hero"><h1>10 animation styles to copy</h1><div class="lead"><p>Each prompt gives one look. Use them on your own character, one step at a time.</p><p>Steps 1 to 3 build on the prompts we used for the video. We took our professor out, so you can put in your own character, and added more detail. We have not run these longer versions, and results differ from one try to the next.</p></div></div></header>
+<main class="wrap">
+<ul class="jump"><li><a href="#s1">Step 1: make the parts in clay</a></li><li><a href="#s2">Step 2: change the style</a></li><li><a href="#s3">Step 3: make a room</a></li><li><a href="#s4">Step 4: make it walk</a></li><li><a href="#s5">If it goes wrong</a></li><li><a href="#s6">Good to know</a></li></ul>
 <p class="need">You need an image generator that can change a picture you attach. We used OpenAI&#x27;s image tool. For the walk you need an AI that writes code; we used Claude.</p>
-<h2>Step 1: make the parts in clay</h2>
+<section id="s1"><h2>Step 1: make the parts in clay</h2>
 <p class="note">A character that walks is a puppet in four pieces: upper body, upper leg, lower leg and shoe. Change the words in [brackets].</p>
-<article><h3>1. Claymation</h3><div class="prompt">A puppet parts sheet for a clay stop-motion character, photographed straight from the side on a perfectly flat, even, pure green (#00FF00) background with no shadows, no floor and no gradient on the background. Exactly four separate clay pieces, none touching or overlapping, with wide green space between them. The character: [a baker around 50 with short grey hair, round glasses, a striped apron and a tray of bread]. LEFT HALF, one large piece: the upper body in strict side profile facing RIGHT, from the top of the hair down to the hips, and no legs. RIGHT HALF, three pieces from top to bottom, each upright and separate: an upper leg, one straight vertical trouser segment with rounded ends; a lower leg, the same width at the top and slightly narrower at the bottom, with no foot; one shoe in strict side profile, toe pointing RIGHT, sole flat. Handmade stop-motion claymation: matte modelling clay, visible fingerprints and small thumb dents, slightly uneven edges, soft warm studio light from the upper left. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 1. Claymation">Copy</button></article>
-<h2>Step 2: change the style</h2>
+<article><h3>1. Claymation</h3><div class="prompt">A puppet parts sheet for a clay stop-motion character, photographed straight from the side.
+
+The character: [a baker around 50 with short grey hair, round glasses, a striped apron and a tray of bread]. Body: [short and a little round]. Mood: [calm and friendly]. Colours: [white shirt, dark blue and white apron, brown trousers, black shoes]. No green anywhere on the character, because the green is cut away later.
+
+Layout: a wide picture. Exactly four separate clay pieces, none touching or overlapping, with wide green space between them and out to every edge.
+- LEFT HALF, one large piece: the upper body in strict side profile facing RIGHT, from the top of the hair down to the hips, and no legs. The arms belong to this piece and stay close to the body.
+- RIGHT HALF, three pieces from top to bottom, each upright and separate:
+  1. An upper leg: one straight vertical trouser segment with rounded ends.
+  2. A lower leg: the same width at the top and slightly narrower at the bottom, with no foot.
+  3. One shoe in strict side profile, toe pointing RIGHT, sole flat.
+- All pieces are in the same scale, so that they fit together: the upper and lower leg are about as long as each other, and together about as long as the upper body without the head.
+
+Material: handmade stop-motion claymation in matte modelling clay. Visible fingerprints and small thumb dents, slightly uneven edges, hair made of small rolled strips, clothes made of thin flat sheets of clay with soft folds. Eyes are small glossy beads.
+
+Light and camera: soft warm studio light from the upper left, the same on all four pieces. Shading only on the clay itself. Camera level with the middle of the picture, no perspective, everything in focus.
+
+Background: perfectly flat, even, pure green (#00FF00). No shadows, no floor and no gradient on it.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 1. Claymation">Copy</button></article>
+</section>
+<section id="s2"><h2>Step 2: change the style</h2>
 <p class="note">Attach the picture from step 1 each time, so the pieces keep their size and place.</p>
-<article><h3>2. Comic Book</h3><div class="prompt">Redraw this puppet parts sheet in a completely different visual style: a classic printed colour comic book: heavy black ink outlines of varying width, black spot shadows and hatching, bold flat colour with halftone dots in the shadows. No trace of modelling clay, fingerprints or thumb dents may be left. Keep exactly the same four separate pieces in exactly the same positions, sizes, outlines and poses. Keep the character&#x27;s face, hair, clothes and colours. Keep the background perfectly flat, even, pure green (#00FF00) with no shadows, texture or paper on it. The pieces must not touch. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 2. Comic Book">Copy</button></article>
-<article><h3>3. Pixel Art</h3><div class="prompt">Redraw this puppet parts sheet in a completely different visual style: 16-bit pixel art: large clearly visible square pixels on one even grid (the whole sheet about 256 pixels wide), a small limited palette, dark outline pixels, no smooth gradients and no anti-aliasing. No trace of modelling clay, fingerprints or thumb dents may be left. Keep exactly the same four separate pieces in exactly the same positions, sizes, outlines and poses. Keep the character&#x27;s face, hair, clothes and colours. Keep the background perfectly flat, even, pure green (#00FF00) with no shadows, texture or paper on it. The pieces must not touch. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 3. Pixel Art">Copy</button></article>
-<article><h3>4. Storybook</h3><div class="prompt">Redraw this puppet parts sheet in a completely different visual style: a children&#x27;s picture book: loose sepia ink line with soft transparent watercolour washes, visible paper grain inside the colours, gentle uneven edges, muted warm palette. No trace of modelling clay, fingerprints or thumb dents may be left. Keep exactly the same four separate pieces in exactly the same positions, sizes, outlines and poses. Keep the character&#x27;s face, hair, clothes and colours. Keep the background perfectly flat, even, pure green (#00FF00) with no shadows, texture or paper on it. The pieces must not touch. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 4. Storybook">Copy</button></article>
-<article><h3>5. Anime</h3><div class="prompt">Redraw this puppet parts sheet in a completely different visual style: modern hand-drawn Japanese animation, daylight: thin clean dark-brown ink lines, flat cel colour with one hard-edged shadow tone, delicate face, no clay and no texture. No trace of modelling clay, fingerprints or thumb dents may be left. Keep exactly the same four separate pieces in exactly the same positions, sizes, outlines and poses. Keep the character&#x27;s face, hair, clothes and colours. Keep the background perfectly flat, even, pure green (#00FF00) with no shadows, texture or paper on it. The pieces must not touch. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 5. Anime">Copy</button></article>
-<article><h3>6. Toy Bricks</h3><div class="prompt">Redraw this puppet parts sheet in a completely different visual style: a figure built entirely from generic interlocking toy building bricks: glossy plastic, small round studs, visible seams, hair, clothes and anything the character carries, all built from many small rectangular and sloped bricks. NOT a minifigure: no cylindrical yellow head, no claw hands. The legs and the shoe are brick-built too. No trace of modelling clay, fingerprints or thumb dents may be left. Keep exactly the same four separate pieces in exactly the same positions, sizes, outlines and poses. Keep the character&#x27;s face, hair, clothes and colours. Keep the background perfectly flat, even, pure green (#00FF00) with no shadows, texture or paper on it. The pieces must not touch. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 6. Toy Bricks">Copy</button></article>
-<article><h3>7. Cartoon</h3><div class="prompt">Redraw this puppet parts sheet in a completely different visual style: a bold TV cartoon: even thick black outlines, very flat bright colours, simplified shapes, big round eye with a small pupil, no shading except one simple shadow shape. No trace of modelling clay, fingerprints or thumb dents may be left. Keep exactly the same four separate pieces in exactly the same positions, sizes, outlines and poses. Keep the character&#x27;s face, hair, clothes and colours. Keep the background perfectly flat, even, pure green (#00FF00) with no shadows, texture or paper on it. The pieces must not touch. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 7. Cartoon">Copy</button></article>
-<article><h3>8. Low-Poly</h3><div class="prompt">Redraw this puppet parts sheet in a completely different visual style: retro low-poly 3D: flat-shaded triangular facets clearly visible on every surface, each facet one plain tone, hair made of a few faceted wedges, folded-paper look, no smooth surfaces. No trace of modelling clay, fingerprints or thumb dents may be left. Keep exactly the same four separate pieces in exactly the same positions, sizes, outlines and poses. Keep the character&#x27;s face, hair, clothes and colours. Keep the background perfectly flat, even, pure green (#00FF00) with no shadows, texture or paper on it. The pieces must not touch. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 8. Low-Poly">Copy</button></article>
-<article><h3>9. Flat Design</h3><div class="prompt">Redraw this puppet parts sheet in a completely different visual style: modern flat vector illustration: no outlines, simple geometric shapes, solid colours with one slightly darker shade per colour, no texture. No trace of modelling clay, fingerprints or thumb dents may be left. Keep exactly the same four separate pieces in exactly the same positions, sizes, outlines and poses. Keep the character&#x27;s face, hair, clothes and colours. Keep the background perfectly flat, even, pure green (#00FF00) with no shadows, texture or paper on it. The pieces must not touch. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 9. Flat Design">Copy</button></article>
-<article><h3>10. 3D Film</h3><div class="prompt">Redraw this puppet parts sheet in a completely different visual style: a polished modern 3D animated feature film: smooth rounded forms, soft skin with subtle light passing through it, real cloth weave on the clothes, individual soft strands of hair, expressive glossy eye, gentle cinematic studio light. No trace of modelling clay, fingerprints or thumb dents may be left. Keep exactly the same four separate pieces in exactly the same positions, sizes, outlines and poses. Keep the character&#x27;s face, hair, clothes and colours. Keep the background perfectly flat, even, pure green (#00FF00) with no shadows, texture or paper on it. The pieces must not touch. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 10. 3D Film">Copy</button></article>
-<h2>Step 3: make a room</h2>
+<article><h3>2. Comic Book</h3><div class="prompt">Redraw the attached puppet parts sheet in a completely different visual style.
+
+The new style: a classic printed colour comic book.
+- Line: heavy black ink outlines, thick around the outside and thinner inside, drawn with a brush so the width varies.
+- Shadow: solid black shapes and short hatching lines on the side away from the light, which comes from the upper left.
+- Colour: bold, flat versions of the character&#x27;s own colours, with halftone dots only in the shadows.
+- Surface: slightly uneven printing ink, like an old paperback comic. No soft gradients.
+- Face: strong eyebrow, clear jaw line, one white dot of light in the eye.
+
+Keep exactly the same:
+- The four separate pieces, in the same positions, sizes, outlines and poses. If the style changes a shape, keep the piece the same height and width.
+- The character: face, hair, clothes, colours and anything it wears or carries.
+- The gaps. The pieces must not touch each other or the edge.
+
+Background: perfectly flat, even, pure green (#00FF00), with no shadows, texture or paper on it, and no green light on the character.
+
+Leave out: any trace of modelling clay, fingerprints or thumb dents, and any extra pieces. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 2. Comic Book">Copy</button></article>
+<article><h3>3. Pixel Art</h3><div class="prompt">Redraw the attached puppet parts sheet in a completely different visual style.
+
+The new style: 16-bit pixel art, like a console game from the early 1990s.
+- Grid: large, clearly visible square pixels on one even grid. The whole sheet is about 256 pixels wide, and no pixel is smaller or turned.
+- Colour: a small palette of at most 24 colours, with three tones for each material: light, middle and dark.
+- Line: a dark outline one pixel wide, in a darker tone of each colour instead of pure black.
+- Shadow: hard steps between tones, light from the upper left. No smooth gradients and no anti-aliasing.
+- Face: a few pixels only. The eye is two to four pixels, but the hair, clothes and anything on the face can still be recognised.
+
+Keep exactly the same:
+- The four separate pieces, in the same positions, sizes, outlines and poses. If the style changes a shape, keep the piece the same height and width.
+- The character: face, hair, clothes, colours and anything it wears or carries.
+- The gaps. The pieces must not touch each other or the edge.
+
+Background: perfectly flat, even, pure green (#00FF00), with no shadows, texture or paper on it, and no green light on the character.
+
+Leave out: any trace of modelling clay, fingerprints or thumb dents, and any extra pieces. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 3. Pixel Art">Copy</button></article>
+<article><h3>4. Storybook</h3><div class="prompt">Redraw the attached puppet parts sheet in a completely different visual style.
+
+The new style: a hand-painted children&#x27;s picture book.
+- Line: loose sepia ink line that breaks here and there and doesn&#x27;t always meet.
+- Colour: soft transparent watercolour washes in muted, warm versions of the character&#x27;s own colours. Colour runs a little outside the line in places, but never onto the background.
+- Surface: visible paper grain inside the colours, with darker edges where the paint has dried.
+- Shadow: a second thin wash of the same colour, light from the upper left. No black.
+- Face: small dot eye, a warm red cheek, a kind expression.
+
+Keep exactly the same:
+- The four separate pieces, in the same positions, sizes, outlines and poses. If the style changes a shape, keep the piece the same height and width.
+- The character: face, hair, clothes, colours and anything it wears or carries.
+- The gaps. The pieces must not touch each other or the edge.
+
+Background: perfectly flat, even, pure green (#00FF00), with no shadows, texture or paper on it, and no green light on the character.
+
+Leave out: any trace of modelling clay, fingerprints or thumb dents, and any extra pieces. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 4. Storybook">Copy</button></article>
+<article><h3>5. Anime</h3><div class="prompt">Redraw the attached puppet parts sheet in a completely different visual style.
+
+The new style: modern hand-drawn Japanese animation in daylight.
+- Line: thin, clean, dark-brown ink lines of even width.
+- Colour: flat cel colour in clear, fresh tones, with one hard-edged shadow tone and one small highlight on the hair.
+- Light: bright daylight from the upper left, with slightly cool shadows.
+- Shape: natural body proportions, hair drawn in larger pointed locks, clothes with few but exact folds.
+- Face: delicate, with a small nose and a detailed eye with two points of light. No texture anywhere.
+
+Keep exactly the same:
+- The four separate pieces, in the same positions, sizes, outlines and poses. If the style changes a shape, keep the piece the same height and width.
+- The character: face, hair, clothes, colours and anything it wears or carries.
+- The gaps. The pieces must not touch each other or the edge.
+
+Background: perfectly flat, even, pure green (#00FF00), with no shadows, texture or paper on it, and no green light on the character.
+
+Leave out: any trace of modelling clay, fingerprints or thumb dents, and any extra pieces. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 5. Anime">Copy</button></article>
+<article><h3>6. Toy Bricks</h3><div class="prompt">Redraw the attached puppet parts sheet in a completely different visual style.
+
+The new style: a figure built entirely from generic interlocking toy building bricks.
+- Build: many small rectangular and sloped bricks with small round studs and visible seams. Hair, clothes and anything the character carries are built from bricks too.
+- NOT a minifigure: no cylindrical yellow head and no claw hands. The legs and the shoe are brick-built as well.
+- Material: glossy plastic with small, sharp reflections and slightly rounded edges.
+- Colour: plain brick colours, as close as possible to the character&#x27;s own.
+- Light: photographed close up in soft light from the upper left, with thin dark gaps between the bricks.
+
+Keep exactly the same:
+- The four separate pieces, in the same positions, sizes, outlines and poses. If the style changes a shape, keep the piece the same height and width.
+- The character: face, hair, clothes, colours and anything it wears or carries.
+- The gaps. The pieces must not touch each other or the edge.
+
+Background: perfectly flat, even, pure green (#00FF00), with no shadows, texture or paper on it, and no green light on the character.
+
+Leave out: any trace of modelling clay, fingerprints or thumb dents, and any extra pieces. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 6. Toy Bricks">Copy</button></article>
+<article><h3>7. Cartoon</h3><div class="prompt">Redraw the attached puppet parts sheet in a completely different visual style.
+
+The new style: a bold TV cartoon.
+- Line: even, thick black outlines, the same width everywhere.
+- Colour: very flat and bright, one colour for each surface. No gradients and no texture.
+- Shape: simplified and a little exaggerated: a larger head, a rounder body and simple curves instead of folds.
+- Shadow: none, except one simple darker shape under the chin and along the back.
+- Face: a big round eye with a small pupil, a large nose and a clear, funny expression.
+
+Keep exactly the same:
+- The four separate pieces, in the same positions, sizes, outlines and poses. If the style changes a shape, keep the piece the same height and width.
+- The character: face, hair, clothes, colours and anything it wears or carries.
+- The gaps. The pieces must not touch each other or the edge.
+
+Background: perfectly flat, even, pure green (#00FF00), with no shadows, texture or paper on it, and no green light on the character.
+
+Leave out: any trace of modelling clay, fingerprints or thumb dents, and any extra pieces. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 7. Cartoon">Copy</button></article>
+<article><h3>8. Low-Poly</h3><div class="prompt">Redraw the attached puppet parts sheet in a completely different visual style.
+
+The new style: retro low-poly 3D, like folded paper.
+- Surface: flat triangular facets clearly visible everywhere, including on the face, clothes and shoe. Each facet has one plain tone. No smooth surfaces.
+- Detail: few, large triangles on the body, and somewhat smaller ones on the face and hands. The hair is a few faceted wedges.
+- Colour: matte and slightly dusty, without patterns or pictures on the surfaces.
+- Light: one light from the upper left, so that neighbouring facets are clearly lighter or darker.
+- Edges: sharp and straight. No outlines.
+
+Keep exactly the same:
+- The four separate pieces, in the same positions, sizes, outlines and poses. If the style changes a shape, keep the piece the same height and width.
+- The character: face, hair, clothes, colours and anything it wears or carries.
+- The gaps. The pieces must not touch each other or the edge.
+
+Background: perfectly flat, even, pure green (#00FF00), with no shadows, texture or paper on it, and no green light on the character.
+
+Leave out: any trace of modelling clay, fingerprints or thumb dents, and any extra pieces. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 8. Low-Poly">Copy</button></article>
+<article><h3>9. Flat Design</h3><div class="prompt">Redraw the attached puppet parts sheet in a completely different visual style.
+
+The new style: modern flat vector illustration.
+- Shape: simple geometric shapes, such as circles, rounded rectangles and clean curves. Small details are left out.
+- Line: no outlines. Shapes are separated only by colour.
+- Colour: solid colours from a limited palette of six to eight, with one slightly darker shade per colour for the side away from the light.
+- Surface: completely clean, with no texture, grain or gradient.
+- Face: very simple: nose and mouth as single shapes, and a small dot for the eye.
+
+Keep exactly the same:
+- The four separate pieces, in the same positions, sizes, outlines and poses. If the style changes a shape, keep the piece the same height and width.
+- The character: face, hair, clothes, colours and anything it wears or carries.
+- The gaps. The pieces must not touch each other or the edge.
+
+Background: perfectly flat, even, pure green (#00FF00), with no shadows, texture or paper on it, and no green light on the character.
+
+Leave out: any trace of modelling clay, fingerprints or thumb dents, and any extra pieces. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 9. Flat Design">Copy</button></article>
+<article><h3>10. 3D Film</h3><div class="prompt">Redraw the attached puppet parts sheet in a completely different visual style.
+
+The new style: a polished modern 3D animated feature film.
+- Shape: smooth, rounded forms with slightly exaggerated proportions: a larger head and eyes, and soft hands.
+- Material: soft skin with subtle light passing through it, real cloth weave with small seams on the clothes, individual soft strands of hair, worn leather on the shoe.
+- Light: gentle cinematic studio light, warm from the upper left, with a thin cooler light along the back edge.
+- Colour: rich and natural, with soft changes between light and shadow.
+- Face: an expressive glossy eye with a clear reflection, small wrinkles and a friendly look.
+
+Keep exactly the same:
+- The four separate pieces, in the same positions, sizes, outlines and poses. If the style changes a shape, keep the piece the same height and width.
+- The character: face, hair, clothes, colours and anything it wears or carries.
+- The gaps. The pieces must not touch each other or the edge.
+
+Background: perfectly flat, even, pure green (#00FF00), with no shadows, texture or paper on it, and no green light on the character.
+
+Leave out: any trace of modelling clay, fingerprints or thumb dents, and any extra pieces. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 10. 3D Film">Copy</button></article>
+</section>
+<section id="s3"><h2>Step 3: make a room</h2>
 <p class="note">Ask for the widest picture your tool can make. The room slides past behind the character.</p>
-<article><h3>Claymation room</h3><div class="prompt">A long miniature clay office set, seen exactly from the side, flat-on like a theatre stage, camera level and straight, no perspective vanishing point, no people. The back wall is teal-blue clay with thumb-smoothed texture. From left to right along the wall, evenly spread out: a round clay wall clock, a window with a small clay skyline at sunset, a wooden desk with a chunky clay computer and a lamp, a pin board with blank coloured notes, a bookshelf with clay binders, a second window, a water cooler, a coat stand. The furniture stands against the wall. The line where wall meets floor is a straight horizontal line at 69 percent of the image height, running the whole width. The lower 31 percent is an empty, uncluttered warm sand-coloured clay floor with faint finger marks, nothing standing on it. Slightly soft focus, as a background plate. Handmade stop-motion claymation look: matte modelling clay (plasticine), visible fingerprints and small thumb dents, slightly uneven edges, soft warm studio light from the upper left, photographed like a real miniature puppet set. No text, no letters, no logos, no numbers.</div><button type="button" data-copy aria-label="Copy: Claymation room">Copy</button></article>
-<article><h3>Comic Book room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage, camera level, no perspective vanishing point, no people and no characters. The scene: an inventor&#x27;s laboratory: a mustard-yellow wall with halftone dots, a huge electric coil with zig-zag sparks, a blackboard with abstract chalk doodles, shelves of bottles, a big wall switch, strong black shadows. Classic printed colour comic book, heavy black ink outlines, halftone dots, flat reds, yellows and blues. The things are spread evenly from the left edge to the right edge and stand against the back wall. The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width. The lower 26 percent is empty, uncluttered floor. Calm behind the middle, so that a character stands out in front of it. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Comic Book room">Copy</button></article>
-<article><h3>Pixel Art room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage, camera level, no perspective vanishing point, no people and no characters. The scene: a night-time computer lab: teal walls, racks of blinking servers in amber and cyan, old monitors with abstract green shapes, cables, a window with a starry sky. 16-bit pixel art with large clearly visible square pixels on one even grid (about 256 pixels wide), limited palette, dithering. The things are spread evenly from the left edge to the right edge and stand against the back wall. The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width. The lower 26 percent is empty, uncluttered floor. Calm behind the middle, so that a character stands out in front of it. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Pixel Art room">Copy</button></article>
-<article><h3>Storybook room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage, camera level, no perspective vanishing point, no people and no characters. The scene: an attic study: sloping beams, a brass telescope at a round window with an evening sky, piles of old books, a sleeping cat on a rug-covered chest, a small stove. Children&#x27;s picture book, loose sepia ink line with soft watercolour washes on cream paper. The things are spread evenly from the left edge to the right edge and stand against the back wall. The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width. The lower 26 percent is empty, uncluttered floor. Calm behind the middle, so that a character stands out in front of it. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Storybook room">Copy</button></article>
-<article><h3>Anime room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage, camera level, no perspective vanishing point, no people and no characters. The scene: a sunlit school science corridor: tall windows with cherry trees and blue sky outside, a row of wooden lockers, a notice board with blank papers, a potted fern, long slanted light patches. Soft painted anime background art with crisp edges. The things are spread evenly from the left edge to the right edge and stand against the back wall. The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width. The lower 26 percent is empty, uncluttered floor. Calm behind the middle, so that a character stands out in front of it. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Anime room">Copy</button></article>
-<article><h3>Toy Bricks room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage, camera level, no perspective vanishing point, no people and no characters. The scene: a moon-base control room built entirely from generic interlocking toy building bricks with round studs: light-grey and orange walls, a big window with a brick moon landscape and a brick planet, control desks with coloured studs as buttons, a small brick rover. The floor is a flat light-grey studded base plate. Glossy plastic, macro photograph. The things are spread evenly from the left edge to the right edge and stand against the back wall. The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width. The lower 26 percent is empty, uncluttered floor. Calm behind the middle, so that a character stands out in front of it. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Toy Bricks room">Copy</button></article>
-<article><h3>Cartoon room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage, camera level, no perspective vanishing point, no people and no characters. The scene: a silly chemistry kitchen: lime-green wall, turquoise cupboards, a fridge, bubbling pink and orange flasks, a window with a simple blue sky and one cloud. Bold TV cartoon background, even thick dark outlines, very flat bright colours. The things are spread evenly from the left edge to the right edge and stand against the back wall. The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width. The lower 26 percent is empty, uncluttered floor. Calm behind the middle, so that a character stands out in front of it. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Cartoon room">Copy</button></article>
-<article><h3>Low-Poly room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage, camera level, no perspective vanishing point, no people and no characters. The scene: a glass garden house in autumn: faceted orange and red trees outside, faceted plants in pots, a wooden bench, a watering can, a stone wall below the glass. Retro low-poly 3D, flat-shaded triangular facets clearly visible on every surface. The things are spread evenly from the left edge to the right edge and stand against the back wall. The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width. The lower 26 percent is empty, uncluttered floor. Calm behind the middle, so that a character stands out in front of it. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Low-Poly room">Copy</button></article>
-<article><h3>Flat Design room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage, camera level, no perspective vanishing point, no people and no characters. The scene: a reading room in coral, cream and dusty pink: a big arched bookcase, a round window with simple hills, a tall floor lamp, an armchair, a globe on a small table. Modern flat vector illustration, no outlines, solid colours, simple geometric shapes. The things are spread evenly from the left edge to the right edge and stand against the back wall. The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width. The lower 26 percent is empty, uncluttered floor. Calm behind the middle, so that a character stands out in front of it. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Flat Design room">Copy</button></article>
-<article><h3>3D Film room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage, camera level, no perspective vanishing point, no people and no characters. The scene: a cosy workshop on a rainy evening: round window with rain and blurred town lights, a workbench with small brass instruments, warm hanging lamps, a shelf of plants, a rolled-up map. Polished modern 3D animated feature film, warm lamplight against blue dusk, soft shadows, shallow focus. The things are spread evenly from the left edge to the right edge and stand against the back wall. The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width. The lower 26 percent is empty, uncluttered floor. Calm behind the middle, so that a character stands out in front of it. No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 3D Film room">Copy</button></article>
-<h2>Step 4: make it walk</h2>
+<article><h3>Claymation room</h3><div class="prompt">A long miniature clay office set, seen exactly from the side, flat-on like a theatre stage. The widest picture you can make. Camera level and straight, no perspective vanishing point, no people.
+
+The wall: teal-blue clay with thumb-smoothed texture and a slightly lighter strip along the top.
+
+From left to right along the wall, evenly spread out: a round clay wall clock with hands but no numbers, a window with a small clay skyline at sunset, a wooden desk with a chunky clay computer and a small lit lamp, a pin board with blank coloured notes, a bookshelf with clay binders and one small plant, a second window, a water cooler with a stack of cups, a coat stand with a scarf. The furniture stands against the wall. Leave some empty wall between the things.
+
+The floor: the line where wall meets floor is a straight horizontal line at 69 percent of the image height, running the whole width. The lower 31 percent is an empty, uncluttered warm sand-coloured clay floor with faint finger marks, nothing standing on it.
+
+Material: handmade stop-motion claymation look in matte modelling clay (plasticine), with visible fingerprints, small thumb dents and slightly uneven edges, photographed like a real miniature puppet set.
+
+Light: soft warm studio light from the upper left, a gentle glow from the lamp and the windows, and soft shadows on the wall only. Slightly soft focus, as a background plate, and less contrast than a character in front of it.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Claymation room">Copy</button></article>
+<article><h3>Comic Book room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage. The widest picture you can make. Camera level, no perspective vanishing point, no people and no characters.
+
+The scene: an inventor&#x27;s laboratory: a mustard-yellow wall with halftone dots, a huge electric coil with zig-zag sparks, a blackboard with abstract chalk doodles, shelves of bottles in different heights, a big wall switch, a bent copper pipe with a round gauge, a stool with a pile of blueprints.
+
+The style: classic printed colour comic book. Heavy black ink outlines, halftone dots, flat reds, yellows and blues.
+
+The light: strong light from the sparks, with solid black shadows on the side away from the coil.
+
+Layout:
+- The things are spread evenly from the left edge to the right edge and stand against the back wall, in different heights.
+- The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width.
+- The lower 26 percent is empty, uncluttered floor, with nothing standing or lying on it.
+- Keep it calm behind the middle, with less contrast than the edges, so that a character stands out in front of it.
+- Nothing large is cut off by the left or right edge.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Comic Book room">Copy</button></article>
+<article><h3>Pixel Art room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage. The widest picture you can make. Camera level, no perspective vanishing point, no people and no characters.
+
+The scene: a night-time computer lab: teal walls, racks of blinking servers in amber and cyan, old monitors with abstract green shapes, cables along the wall, a swivel chair, a mug on a desk, a window with a starry sky.
+
+The style: 16-bit pixel art with large, clearly visible square pixels on one even grid (about 256 pixels wide), a limited palette of about 24 colours, and dithering in the darker parts.
+
+The light: dark room, lit by the screens and the small server lamps, with hard steps between the tones.
+
+Layout:
+- The things are spread evenly from the left edge to the right edge and stand against the back wall, in different heights.
+- The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width.
+- The lower 26 percent is empty, uncluttered floor, with nothing standing or lying on it.
+- Keep it calm behind the middle, with less contrast than the edges, so that a character stands out in front of it.
+- Nothing large is cut off by the left or right edge.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Pixel Art room">Copy</button></article>
+<article><h3>Storybook room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage. The widest picture you can make. Camera level, no perspective vanishing point, no people and no characters.
+
+The scene: an attic study: sloping beams, a brass telescope at a round window with an evening sky, piles of old books, a sleeping cat on a rug-covered chest, a small stove with a kettle, dried flowers hanging from a beam.
+
+The style: children&#x27;s picture book. Loose sepia ink line with soft watercolour washes on cream paper, visible paper grain and a muted warm palette.
+
+The light: warm glow from the stove, and pale blue evening light from the window.
+
+Layout:
+- The things are spread evenly from the left edge to the right edge and stand against the back wall, in different heights.
+- The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width.
+- The lower 26 percent is empty, uncluttered floor, with nothing standing or lying on it.
+- Keep it calm behind the middle, with less contrast than the edges, so that a character stands out in front of it.
+- Nothing large is cut off by the left or right edge.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Storybook room">Copy</button></article>
+<article><h3>Anime room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage. The widest picture you can make. Camera level, no perspective vanishing point, no people and no characters.
+
+The scene: a sunlit school science corridor: tall windows with cherry trees and blue sky outside, a row of wooden lockers, a notice board with blank papers, a potted fern, a glass cabinet with flasks, a bucket and a broom in a corner.
+
+The style: soft painted Japanese animation background art with crisp edges, fine detail in the wood and the leaves, and clear, fresh colours.
+
+The light: late morning sun through the windows, long slanted light patches on the wall, and small specks of dust in the light.
+
+Layout:
+- The things are spread evenly from the left edge to the right edge and stand against the back wall, in different heights.
+- The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width.
+- The lower 26 percent is empty, uncluttered floor, with nothing standing or lying on it.
+- Keep it calm behind the middle, with less contrast than the edges, so that a character stands out in front of it.
+- Nothing large is cut off by the left or right edge.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Anime room">Copy</button></article>
+<article><h3>Toy Bricks room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage. The widest picture you can make. Camera level, no perspective vanishing point, no people and no characters.
+
+The scene: a moon-base control room built entirely from generic interlocking toy building bricks with round studs: light-grey and orange walls, a big window with a brick moon landscape and a brick planet, control desks with coloured studs as buttons, a round hatch, a robot arm folded against the wall, a small brick rover.
+
+The style: glossy plastic, macro photograph, with visible seams between the bricks. The floor is a flat light-grey studded base plate.
+
+The light: even studio light from above, small sharp reflections in the plastic, and thin shadows between the bricks.
+
+Layout:
+- The things are spread evenly from the left edge to the right edge and stand against the back wall, in different heights.
+- The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width.
+- The lower 26 percent is empty, uncluttered floor, with nothing standing or lying on it.
+- Keep it calm behind the middle, with less contrast than the edges, so that a character stands out in front of it.
+- Nothing large is cut off by the left or right edge.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Toy Bricks room">Copy</button></article>
+<article><h3>Cartoon room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage. The widest picture you can make. Camera level, no perspective vanishing point, no people and no characters.
+
+The scene: a silly chemistry kitchen: lime-green wall, turquoise cupboards, a fridge that doesn&#x27;t quite close, bubbling pink and orange flasks on the cooker, a crooked shelf with jars, an oversized tap, a window with a simple blue sky and one cloud.
+
+The style: bold TV cartoon background. Even, thick dark outlines, very flat bright colours, slightly crooked and exaggerated shapes.
+
+The light: none that needs shading. Only one simple darker shape under the cupboards.
+
+Layout:
+- The things are spread evenly from the left edge to the right edge and stand against the back wall, in different heights.
+- The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width.
+- The lower 26 percent is empty, uncluttered floor, with nothing standing or lying on it.
+- Keep it calm behind the middle, with less contrast than the edges, so that a character stands out in front of it.
+- Nothing large is cut off by the left or right edge.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Cartoon room">Copy</button></article>
+<article><h3>Low-Poly room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage. The widest picture you can make. Camera level, no perspective vanishing point, no people and no characters.
+
+The scene: a glass garden house in autumn: faceted orange and red trees outside, faceted plants in pots, a wooden bench, a watering can, a stack of empty pots, a small ladder, a stone wall below the glass.
+
+The style: retro low-poly 3D, with flat-shaded triangular facets clearly visible on every surface, one plain tone for each facet, and no smooth surfaces.
+
+The light: low autumn sun from the upper left, so that neighbouring facets are clearly lighter or darker.
+
+Layout:
+- The things are spread evenly from the left edge to the right edge and stand against the back wall, in different heights.
+- The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width.
+- The lower 26 percent is empty, uncluttered floor, with nothing standing or lying on it.
+- Keep it calm behind the middle, with less contrast than the edges, so that a character stands out in front of it.
+- Nothing large is cut off by the left or right edge.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Low-Poly room">Copy</button></article>
+<article><h3>Flat Design room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage. The widest picture you can make. Camera level, no perspective vanishing point, no people and no characters.
+
+The scene: a reading room in coral, cream and dusty pink: a big arched bookcase, a round window with simple hills, a tall floor lamp, an armchair with one cushion, a globe on a small table, a framed picture of two plain shapes, a potted plant with large leaves.
+
+The style: modern flat vector illustration. No outlines, solid colours, simple geometric shapes, and one slightly darker shade for each colour.
+
+The light: only a pale circle of light around the lamp. No gradients.
+
+Layout:
+- The things are spread evenly from the left edge to the right edge and stand against the back wall, in different heights.
+- The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width.
+- The lower 26 percent is empty, uncluttered floor, with nothing standing or lying on it.
+- Keep it calm behind the middle, with less contrast than the edges, so that a character stands out in front of it.
+- Nothing large is cut off by the left or right edge.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: Flat Design room">Copy</button></article>
+<article><h3>3D Film room</h3><div class="prompt">A wide background plate for an animation, seen exactly from the side, flat-on like a theatre stage. The widest picture you can make. Camera level, no perspective vanishing point, no people and no characters.
+
+The scene: a cosy workshop on a rainy evening: a round window with rain and blurred town lights, a workbench with small brass instruments, warm hanging lamps, a shelf of plants, a rolled-up map, wooden drawers with small handles, a coat on a hook.
+
+The style: polished modern 3D animated feature film, with real wood grain, worn metal and soft cloth, and shallow focus.
+
+The light: warm lamplight against blue dusk, soft shadows, and small reflections of the lamps in the brass and the window.
+
+Layout:
+- The things are spread evenly from the left edge to the right edge and stand against the back wall, in different heights.
+- The line where wall meets floor is a straight horizontal line at 74 percent of the image height across the whole width.
+- The lower 26 percent is empty, uncluttered floor, with nothing standing or lying on it.
+- Keep it calm behind the middle, with less contrast than the edges, so that a character stands out in front of it.
+- Nothing large is cut off by the left or right edge.
+
+No text, no letters, no logos, no numbers, no signature.</div><button type="button" data-copy aria-label="Copy: 3D Film room">Copy</button></article>
+</section>
+<section id="s4"><h2>Step 4: make it walk</h2>
 <p class="note">Attach one parts sheet and one room, then load the same two into the page. In Claude, code execution and file creation must be switched on. This prompt is new and we have not run it. We wrote our own walk with Claude over several rounds, so expect to ask for changes.</p>
-<article><h3>The walk</h3><div class="prompt">Make one HTML page that shows a character facing right and walking on the spot while the room slides past behind. The page has two buttons where I load my pictures: a parts sheet on green (upper body, upper leg, lower leg, shoe) and a wide room. I attach both so you can see them. Give me the page as an HTML file. 1. Cut the four parts out of the green and use each leg part twice, the far leg a little darker. 2. Draw the legs from the hip: work out where the foot should be, then bend the knee to reach it. Join upper and lower leg into one trouser that bends smoothly, so no round end sticks out at the knee. Lift the passing foot clear of the standing shoe. 3. While a foot is on the floor it must move back at exactly the speed of the room, so the shoes never slide. 4. Let the body rise and sink a little, twice in every full stride. Put a soft shadow under each shoe. 5. Size: 1080 by 1920. Loop the walk. Let me change the speed and step length with two sliders.</div><button type="button" data-copy aria-label="Copy: The walk">Copy</button></article>
-<h2>If it goes wrong</h2>
+<article><h3>The walk</h3><div class="prompt">Make one HTML page that shows a character facing right and walking on the spot while the room slides past behind. Give me the page as one HTML file that works without internet.
+
+I attach two pictures so that you can see them: a parts sheet on green (upper body, upper leg, lower leg, shoe) and a wide room. The page needs two buttons where I load the same pictures.
+
+1. Cut out the parts. Remove the green, also along the edges, so no green line is left. Find the four parts by looking for separate shapes, not by fixed positions. Use each leg part twice, and make the far leg a little darker.
+
+2. Build the legs from the hip. Work out where the foot should be, then bend the knee to reach it. The knee always bends forwards. Join upper and lower leg into one trouser that bends smoothly, so no round end sticks out at the knee. Lift the passing foot clear of the standing shoe.
+
+3. Keep the feet still on the floor. While a foot is on the floor it must move back at exactly the speed of the room, so the shoes never slide. The heel lands first, then the sole lies flat, then the toe pushes off.
+
+4. Give the body weight. Let it rise and sink a little, twice in every full stride, and lowest just after a foot lands. Lean it forward by about two degrees. Put a soft shadow under each shoe, which gets smaller and paler when the foot lifts.
+
+5. Move the room. Slide it to the left at an even speed. When the picture ends, continue with a mirrored copy, so that no edge shows. Place the shoes on the floor, a little below the line where wall meets floor.
+
+6. Picture and controls. Size: 1080 by 1920, scaled to fit my screen. The character is about [45] percent of the height. Loop the walk without a jump. Give me sliders for speed, step length, character size and floor height, and a button that pauses.
+
+Before you give me the file, check it at eight points in one stride: no gap at the hip, knee or ankle, no foot below the floor, and no shoe that slides. Then tell me what you couldn&#x27;t check.</div><button type="button" data-copy aria-label="Copy: The walk">Copy</button></article>
+</section>
+<section id="s5"><h2>If it goes wrong</h2>
 <ul><li>Pieces touch or are cut off: ask for more green space around each one.</li><li>The pieces moved: attach the clay sheet again and start that style over.</li><li>Shoes slide: say that the foot on the floor must move at the same speed as the room.</li><li>Pixel art looks blurry: ask for larger pixels on one even grid, and turn off smoothing in the code.</li></ul>
-<h2>Good to know</h2>
+</section>
+<section id="s6"><h2>Good to know</h2>
 <ul><li>Use your own character. Do not ask for a character from a film, game or brand.</li><li>Each picture counts towards your plan&#x27;s limits.</li><li>If you post the result, check whether the platform wants an AI label.</li></ul>
-<h2>Sources</h2><ul><li><a href="https://help.openai.com/en/articles/11084440-images-in-chatgpt">OpenAI Help Center: images in ChatGPT</a></li><li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Claude Help Center: create and edit files with Claude</a></li><li><a href="https://support.google.com/youtube/answer/14328491?hl=en-GB">YouTube Help: disclosing altered or synthetic content</a></li><li><a href="https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/">Meta: transparency for AI-generated media</a></li></ul><p class="note">Checked 26 December 2026.</p>
+</section>
+<section><h2>Sources</h2><ul><li><a href="https://help.openai.com/en/articles/11084440-images-in-chatgpt">OpenAI Help Center: images in ChatGPT</a></li><li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Claude Help Center: create and edit files with Claude</a></li><li><a href="https://support.google.com/youtube/answer/14328491?hl=en-GB">YouTube Help: disclosing altered or synthetic content</a></li><li><a href="https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/">Meta: transparency for AI-generated media</a></li></ul><p class="note">Checked 31 December 2026.</p></section>
 </main>
-<footer>
-<p>One AI tip a day: <a href="https://www.instagram.com/plainlyaitips/">Instagram</a> · <a href="https://www.youtube.com/@plainlyaitips">YouTube</a></p>
+<footer><div class="wide"><a class="mark" href="../"><img src="../media/photo.jpg" alt="" width="40" height="40">Plainly AI</a>
+<p>More ways to make videos with AI: <a href="https://www.instagram.com/plainlyaitips/">Instagram</a> · <a href="https://www.youtube.com/@plainlyaitips">YouTube</a></p>
 <p>Independent, not affiliated with any AI company. This page sets no cookies and collects no email addresses.</p>
-</footer>
+</div></footer>
 <script>
+document.querySelectorAll('.prompt').forEach(function(p){if(p.scrollHeight<400)return;p.classList.add('cut');
+var m=document.createElement('button');m.type='button';m.className='more';m.textContent='Show the whole prompt';m.setAttribute('aria-expanded','false');
+m.addEventListener('click',function(){var c=p.classList.toggle('cut');m.textContent=c?'Show the whole prompt':'Show less';m.setAttribute('aria-expanded',String(!c))});p.after(m)});
 document.querySelectorAll('button[data-copy]').forEach(function(b){b.addEventListener('click',function(){
 var p=b.parentNode.querySelector('.prompt');function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy'},1800)}
-function pick(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+function pick(){p.classList.remove('cut');var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r)}
 if(navigator.clipboard){navigator.clipboard.writeText(p.textContent).then(function(){done('Copied')},function(){pick();done('Selected')})}else{pick();done('Selected')}
 })});
 </script>
