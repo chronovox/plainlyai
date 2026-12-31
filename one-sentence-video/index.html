@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From one sentence to a finished video: the five steps | Plainly AI</title>
+<meta name="description" content="The five steps in Claude, the exact sentences we typed, a longer first prompt, and what to check before you post.">
+<meta name="theme-color" content="#0b0e13">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{color-scheme:dark;--bg:#0b0e13;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--body:rgba(245,242,238,.86);--mute:rgba(245,242,238,.66);--ac:#d97757;--rgb:217,119,87;--grad:linear-gradient(135deg,#c4603f,#e08a6c);--panel:#efeeea;--head:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--bg);color:var(--body);font:18px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 50% at 15% 0,rgba(28,74,82,.55),transparent 70%),radial-gradient(80% 45% at 100% 100%,rgba(var(--rgb),.17),transparent 70%)}
+a{color:inherit}
+.wide{max-width:1040px;margin:auto;padding:0 20px}.wrap{max-width:720px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);color:#fff;text-wrap:balance}
+h1{font-size:clamp(38px,9.6vw,72px);font-weight:800;letter-spacing:-.035em;line-height:1.08;text-align:center}
+.guide h1{font-size:clamp(32px,7.4vw,52px)}
+h2{font-size:clamp(25px,5.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.18}
+h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.o{color:var(--ac)}
+.mark{display:inline-flex;align-items:center;gap:11px;font:800 19px/1 var(--head);letter-spacing:-.02em;color:#fff;text-decoration:none;padding:20px 0}
+.mark img,.mark i{width:40px;height:40px;border-radius:50%}
+.mark img{border:2px solid #fff}
+.mark i{background:var(--grad);display:grid;place-items:center;color:var(--bg);font:800 18px/1 var(--head)}
+.hero{padding:36px 0 0;text-align:center}
+.lead{text-wrap:balance;font-size:19px;max-width:33em;margin:18px auto 0;text-align:center}.lead p+p{margin-top:10px;font-size:16.5px;color:var(--mute)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:620px;margin:30px auto 0}
+.three div{padding:12px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;font:800 clamp(22px,6vw,30px)/1.35 var(--head);letter-spacing:-.03em;color:var(--ac)}.three span{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
+.wall{overflow:hidden;margin-top:34px;padding:24px 0;background:var(--panel);border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.wall div{display:flex;width:max-content;animation:slide 60s linear infinite}.wall img{display:block;width:118px;height:210px;margin-right:14px;object-fit:cover;border-radius:9px;box-shadow:0 3px 9px rgba(0,0,0,.2)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.cards{display:grid;gap:14px;padding-top:44px}
+.gd{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start;padding:26px 24px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-decoration:none;transition:border-color .2s,background .2s}
+.gd:hover{border-color:rgba(var(--rgb),.6);background:rgba(255,255,255,.07)}
+.num{font:800 60px/1 var(--head);letter-spacing:-.05em;color:var(--ac)}
+.gd h2{font-size:clamp(21px,4.6vw,27px)}.gd p{color:var(--mute);margin-top:6px}
+.go{display:inline-block;margin-top:16px;padding:9px 18px;border-radius:99px;background:#fff;font:700 15.5px/1.4 var(--head);color:var(--bg)}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:32px 0 0;padding:0;list-style:none}.jump li{margin:0;padding:0}
+.jump a{display:block;padding:10px 17px;border-radius:99px;border:1px solid rgba(var(--rgb),.4);background:rgba(var(--rgb),.1);color:#fff;font-size:15.5px;font-weight:500;line-height:1.35;text-decoration:none}.jump a:hover{background:rgba(var(--rgb),.22)}
+.need{margin-top:30px;padding:18px 20px;border-radius:16px;background:var(--panel);color:#15171a}
+section{padding-top:60px}section>h2{margin-bottom:10px}
+.note{color:var(--mute)}
+article{margin-top:18px;padding:22px 20px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}article p{margin-top:6px;color:var(--mute)}
+.prompt{margin-top:14px;padding:18px;border-radius:14px;background:#06080b;border:1px solid var(--line);color:#f1efec;font-size:16.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.prompt.cut{max-height:290px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+button{display:block;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;background:var(--grad);color:var(--bg);font:800 18px/1 var(--head);cursor:pointer}button:hover{filter:brightness(1.1)}
+button.more{min-height:44px;margin-top:8px;background:none;color:#fff;font:700 15.5px/1 var(--head);text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:5px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ul{padding-left:24px;margin-top:12px}li{margin-top:9px;padding-left:4px}li::marker{color:var(--ac)}
+ol{list-style:none;counter-reset:n;margin-top:16px}ol li{position:relative;counter-increment:n;margin-top:12px;padding:2px 0 0 46px}ol li:before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;font:800 15px/1 var(--head)}
+section a{color:#fff;text-decoration-color:var(--ac);text-underline-offset:4px}
+footer{margin-top:84px;padding:26px 0 44px;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}footer p{margin-top:8px;max-width:44em}footer .mark{padding:0 0 6px}footer p a{color:#fff}
+@media(max-width:520px){.gd{grid-template-columns:62px 1fr;gap:12px;padding:22px 18px}.num{font-size:42px}.wall img{width:92px;height:164px;margin-right:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wall div{animation:none}}
+</style>
+</head>
+<body class="guide">
+<header class="wide"><a class="mark" href="../"><img src="../media/photo.jpg" alt="" width="40" height="40">Plainly AI</a><div class="hero"><h1>From one sentence to a finished video: the five steps</h1><div class="lead"><p>This is the checklist from the video. Tick off one step at a time. You don&#x27;t need a camera, and you don&#x27;t write any code yourself.</p><p>Every prompt marked &quot;from our test&quot; is word for word what we typed on 31 December 2026, except for the [brackets]. Change the words in them to fit your own idea. Another run gives another video, and it may be better or worse than ours.</p></div></div></header>
+<main class="wrap">
+<ul class="jump"><li><a href="#s1">1. Open the app</a></li><li><a href="#s2">2. Give it an empty folder</a></li><li><a href="#s3">3. Type one sentence</a></li><li><a href="#s4">When Claude asks to install something</a></li><li><a href="#s5">4. Check it before you post</a></li><li><a href="#s6">5. Say what is wrong, in plain words</a></li><li><a href="#s7">Who does what</a></li></ul>
+<p class="need">You need a Mac or Windows computer (Linux is in beta), the Claude desktop app and a paid Claude plan. Pro costs $20 a month billed monthly, or $17 a month if you pay for a year, before tax. The Code tab is not on the free plan.</p>
+<section id="s1"><h2>1. Open the app</h2>
+<ol><li>Install the Claude desktop app from claude.com/download and sign in.</li><li>Open the tab called Code.</li></ol>
+</section>
+<section id="s2"><h2>2. Give it an empty folder</h2>
+<p class="note">Your video ends up in this folder. Start with an empty one, so that Claude has nothing else to change by mistake.</p>
+<ol><li>Make a new folder on your computer, for example coffee-video.</li><li>By the message box, pick Local.</li><li>Pick Open folder, then your new folder. In some versions the button says Open a folder, and Local is under Runs on.</li></ol>
+</section>
+<section id="s3"><h2>3. Type one sentence</h2>
+<p class="note">Say how long it should be, what it is about, and that you want a voice and captions.</p>
+<article><h3>The sentence from our test</h3><p>It gave a complete 20 second video in 6 minutes and 43 seconds. Some of the tools were already on our computer, so your first one can take longer.</p><div class="prompt">Make a 20 second vertical video about why good coffee takes time, with a voice and captions.</div><button type="button" data-copy aria-label="Copy: The sentence from our test">Copy</button></article>
+<article><h3>The longer first prompt</h3><p>This one tries to stop the three faults before they happen. We tested it with the coffee example. Claude looked up every number and saved the links, all captions stayed inside the area, and the video ended by asking people to save it. It took 6 minutes and 42 seconds. The numbers in point 3 are our own cautious estimate for Instagram, not an official limit.</p><div class="prompt">Make a 20 second vertical video, 1080 x 1920, about [why good coffee takes time]. It is for [people who drink coffee every day]. The one thing they should remember: [a cup of coffee is years of work].
+
+1. Write the script first, 45 to 55 words. Look up every number and save the script and the links in script.md. If you can&#x27;t find a source for a number, leave it out.
+2. Make the video, with a voice, captions that show what is being said, and one drawn picture for each sentence. Don&#x27;t use the computer&#x27;s own built-in voice. Use a free one whose licence allows public videos, such as Kokoro, and write its licence in script.md.
+3. Keep all text between 270 and 1250 pixels from the top and between 65 and 880 pixels from the left. Instagram&#x27;s own text and buttons can cover the rest.
+4. End by asking people to [save the video].
+5. Before you finish, save one picture from each scene and look at them. Fix text that is cut off, too small to read on a phone or outside that area.
+
+Then tell me what you couldn&#x27;t check, such as how the voice sounds.</div><button type="button" data-copy aria-label="Copy: The longer first prompt">Copy</button></article>
+</section>
+<section id="s4"><h2>When Claude asks to install something</h2>
+<p class="note">Claude writes code that draws the video, and it may need a few free programs to do that. In our test it used Kokoro for the voice and FFmpeg to put the video together. Read what it wants to install and why before you allow it. If you don&#x27;t know the name, ask first. Depending on your settings, Claude may install things without asking.</p>
+<article><h3>Ask before you allow</h3><div class="prompt">What is this program, who makes it, is it free, and what happens if I say no?</div><button type="button" data-copy aria-label="Copy: Ask before you allow">Copy</button></article>
+</section>
+<section id="s5"><h2>4. Check it before you post</h2>
+<p class="note">Our first version looked finished and had three faults. Watch yours twice: once with sound, once without.</p>
+<ol><li>Numbers and facts: ask where each one comes from. In our first video Claude had not looked them up, and one was wrong.</li><li>Text: play it on your phone. Is anything small, cut off, or so low that Instagram&#x27;s own text and buttons can cover it?</li><li>How it sounds: listen for names and words that are said wrong. Claude can&#x27;t hear the result.</li><li>Whose voice it is: ask which voice was used. On a Mac, Claude may choose the computer&#x27;s built-in voice, as it did in one of our tests. Apple&#x27;s licence allows those voices for personal use only, not in videos you share in public.</li><li>Music, fonts and pictures: ask where they come from and whether you may use them.</li><li>The ending: does it ask people to do one thing, such as save it?</li><li>The first second: would you stop for it, if you didn&#x27;t know what it was?</li><li>The AI label: Instagram, YouTube and TikTok have rules for when to say that a video is made with AI. Read them before you post.</li></ol>
+</section>
+<section id="s6"><h2>5. Say what is wrong, in plain words</h2>
+<p class="note">One message for each kind of fault. Say what you see and what you want. You don&#x27;t need to know how it is made.</p>
+<article><h3>Numbers (from our test)</h3><p>Claude found one wrong number: the green coffee cherries said 6 weeks. It changed it to 3 months. Cirad, a French research institute, says 2 to 3. It took 1 minute and 45 seconds.</p><div class="prompt">Where do the numbers come from? Look each one up, tell me the source, and fix any that are wrong in [good-coffee-takes-time.mp4].</div><button type="button" data-copy aria-label="Copy: Numbers (from our test)">Copy</button></article>
+<article><h3>Text and ending (from our test)</h3><p>This took 1 minute and 54 seconds. Not everything was perfect afterwards: a few large letters still sat close to Instagram&#x27;s buttons.</p><div class="prompt">Instagram covers the captions with its own text and buttons. Move all text to where it stays visible, and end by asking people to [save this for tomorrow&#x27;s coffee]. Keep the same file name.</div><button type="button" data-copy aria-label="Copy: Text and ending (from our test)">Copy</button></article>
+<article><h3>Rights</h3><p>We have not run this one in the test.</p><div class="prompt">List every sound, font, picture and voice in the video. For each one: who made it, what the licence is, and whether I may use it in a public video. Link to the licence. If you can&#x27;t tell, say so.</div><button type="button" data-copy aria-label="Copy: Rights">Copy</button></article>
+</section>
+<section id="s7"><h2>Who does what</h2>
+<p class="note">Claude makes it. You pick the idea, and you check the result. If you only do one thing on this page, do step 4.</p>
+</section>
+<section><h2>Sources</h2><ul><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Claude: get started with the desktop app</a></li><li><a href="https://code.claude.com/docs/en/desktop">Claude: the Code tab, folders and settings</a></li><li><a href="https://code.claude.com/docs/en/permission-modes">Claude: when it asks for permission</a></li><li><a href="https://claude.com/pricing">Claude: prices</a></li><li><a href="https://github.com/hexgrad/kokoro">Kokoro, the voice program</a></li><li><a href="https://ffmpeg.org/about.html">FFmpeg</a></li><li><a href="https://www.cirad.fr/en/our-activities-our-impact/tropical-value-chains/coffee/plant-and-uses">Cirad: how long a coffee cherry takes to ripen</a></li><li><a href="https://www.apple.com/legal/sla/">Apple: software licences (choose macOS, part F, Voices)</a></li><li><a href="https://help.instagram.com/761121959519495">Instagram: AI labels</a></li><li><a href="https://support.google.com/youtube/answer/14328491">YouTube: disclosing AI content</a></li><li><a href="https://www.tiktok.com/support/faq_detail?id=7636670084747893268">TikTok: AI-generated content</a></li></ul><p class="note">Checked 31 December 2026.</p></section>
+</main>
+<footer><div class="wide"><a class="mark" href="../"><img src="../media/photo.jpg" alt="" width="40" height="40">Plainly AI</a>
+<p>More ways to make videos with AI: <a href="https://www.instagram.com/plainlyaitips/">Instagram</a> · <a href="https://www.youtube.com/@plainlyaitips">YouTube</a></p>
+<p>Independent, not affiliated with any AI company. This page sets no cookies and collects no email addresses.</p>
+</div></footer>
+<script>
+document.querySelectorAll('.prompt').forEach(function(p){if(p.scrollHeight<400)return;p.classList.add('cut');
+var m=document.createElement('button');m.type='button';m.className='more';m.textContent='Show the whole prompt';m.setAttribute('aria-expanded','false');
+m.addEventListener('click',function(){var c=p.classList.toggle('cut');m.textContent=c?'Show the whole prompt':'Show less';m.setAttribute('aria-expanded',String(!c))});p.after(m)});
+document.querySelectorAll('button[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+var p=b.parentNode.querySelector('.prompt');function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy'},1800)}
+function pick(){p.classList.remove('cut');var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+if(navigator.clipboard){navigator.clipboard.writeText(p.textContent).then(function(){done('Copied')},function(){pick();done('Selected')})}else{pick();done('Selected')}
+})});
+</script>
+</body>
+</html>
