@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 things to build with Claude | Aiden Sinclair</title>
+<meta name="description" content="The prompts behind all ten things in the video, as we ran them.">
+<meta name="theme-color" content="#0b0e13">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{color-scheme:dark;--bg:#0b0e13;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--body:rgba(245,242,238,.86);--mute:rgba(245,242,238,.66);--ac:#d97757;--rgb:217,119,87;--grad:linear-gradient(135deg,#c4603f,#e08a6c);--panel:#efeeea;--head:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--bg);color:var(--body);font:18px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 50% at 15% 0,rgba(28,74,82,.55),transparent 70%),radial-gradient(80% 45% at 100% 100%,rgba(var(--rgb),.17),transparent 70%)}
+a{color:inherit}
+.wide{max-width:1040px;margin:auto;padding:0 20px}.wrap{max-width:720px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);color:#fff;text-wrap:balance}
+h1{font-size:clamp(38px,9.6vw,72px);font-weight:800;letter-spacing:-.035em;line-height:1.08;text-align:center}
+.guide h1{font-size:clamp(32px,7.4vw,52px)}
+h2{font-size:clamp(25px,5.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.18}
+h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.o{color:var(--ac)}
+.mark{display:inline-flex;align-items:center;gap:11px;font:800 19px/1 var(--head);letter-spacing:-.02em;color:#fff;text-decoration:none;padding:20px 0}
+.mark img,.mark i{width:40px;height:40px;border-radius:50%}
+.mark img{border:2px solid #fff}
+.mark i{background:var(--grad);display:grid;place-items:center;color:var(--bg);font:800 18px/1 var(--head)}
+.hero{padding:36px 0 0;text-align:center}
+.lead{text-wrap:balance;font-size:19px;max-width:33em;margin:18px auto 0;text-align:center}.lead p+p{margin-top:10px;font-size:16.5px;color:var(--mute)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:620px;margin:30px auto 0}
+.three div{padding:12px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.three b{display:block;font:800 clamp(22px,6vw,30px)/1.35 var(--head);letter-spacing:-.03em;color:var(--ac)}.three span{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
+.wall{overflow:hidden;margin-top:34px;padding:24px 0;background:var(--panel);border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.wall div{display:flex;width:max-content;animation:slide 60s linear infinite}.wall img{display:block;width:118px;height:210px;margin-right:14px;object-fit:cover;border-radius:9px;box-shadow:0 3px 9px rgba(0,0,0,.2)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.cards{display:grid;gap:14px;padding-top:44px}
+.gd{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:start;padding:26px 24px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-decoration:none;transition:border-color .2s,background .2s}
+.gd:hover{border-color:rgba(var(--rgb),.6);background:rgba(255,255,255,.07)}
+.num{font:800 60px/1 var(--head);letter-spacing:-.05em;color:var(--ac)}
+.gd h2{font-size:clamp(21px,4.6vw,27px)}.gd p{color:var(--mute);margin-top:6px}
+.go{display:inline-block;margin-top:16px;padding:9px 18px;border-radius:99px;background:#fff;font:700 15.5px/1.4 var(--head);color:var(--bg)}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:32px 0 0;padding:0;list-style:none}.jump li{margin:0;padding:0}
+.jump a{display:block;padding:10px 17px;border-radius:99px;border:1px solid rgba(var(--rgb),.4);background:rgba(var(--rgb),.1);color:#fff;font-size:15.5px;font-weight:500;line-height:1.35;text-decoration:none}.jump a:hover{background:rgba(var(--rgb),.22)}
+.need{margin-top:30px;padding:18px 20px;border-radius:16px;background:var(--panel);color:#15171a}
+section{padding-top:60px}section>h2{margin-bottom:10px}
+.note{color:var(--mute)}
+article{margin-top:18px;padding:22px 20px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}article p{margin-top:6px;color:var(--mute)}
+.prompt{margin-top:14px;padding:18px;border-radius:14px;background:#06080b;border:1px solid var(--line);color:#f1efec;font-size:16.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.prompt.cut{max-height:290px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+button{display:block;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;background:var(--grad);color:var(--bg);font:800 18px/1 var(--head);cursor:pointer}button:hover{filter:brightness(1.1)}
+button.more{min-height:44px;margin-top:8px;background:none;color:#fff;font:700 15.5px/1 var(--head);text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:5px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ul{padding-left:24px;margin-top:12px}li{margin-top:9px;padding-left:4px}li::marker{color:var(--ac)}
+ol{list-style:none;counter-reset:n;margin-top:16px}ol li{position:relative;counter-increment:n;margin-top:12px;padding:2px 0 0 46px}ol li:before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;font:800 15px/1 var(--head)}
+section a{color:#fff;text-decoration-color:var(--ac);text-underline-offset:4px}
+footer{margin-top:84px;padding:26px 0 44px;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}footer p{margin-top:8px;max-width:44em}footer .mark{padding:0 0 6px}footer p a{color:#fff}
+@media(max-width:520px){.gd{grid-template-columns:62px 1fr;gap:12px;padding:22px 18px}.num{font-size:42px}.wall img{width:92px;height:164px;margin-right:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wall div{animation:none}}
+</style>
+</head>
+<body class="guide">
+<header class="wide"><a class="mark" href="../"><img src="../media/photo.jpg" alt="" width="40" height="40">Aiden Sinclair</a><div class="hero"><h1>10 things to build with Claude</h1><div class="lead"><p>Pick one, copy the prompt, change the details to your own, and send it in a new chat.</p><p>They are long on purpose. Each one describes the whole experience: what happens first, what it is made of, the light and the camera. That is what makes the result look expensive.</p></div></div></header>
+<main class="wrap">
+<ul class="jump"><li><a href="#s1">Good to know first</a></li><li><a href="#s2">For your business</a></li><li><a href="#s3">For you and your family</a></li><li><a href="#s4">For fun</a></li><li><a href="#s5">10. A film scene in 3D</a></li></ul>
+<p class="need">A paid Claude plan is best, because these are large jobs: ours took 3 to 11 minutes each. We used Claude Opus 5.6 for 1 to 9, and Opus 5.5 for number 10.</p>
+<section id="s1"><h2>Good to know first</h2>
+<ul><li>Your result will differ from ours. Claude builds something new each time.</li><li>If the page doesn&#x27;t start, copy the error or write &quot;it doesn&#x27;t start&quot; in the same chat, and Claude corrects it. Our website had one missing bracket.</li><li>Not as good as you hoped? Name one thing to improve, and only that one.</li><li>The offer with double usage ends on 3 January 2027, 4 pm Pacific. The prompts work after that too.</li></ul>
+</section>
+<section id="s2"><h2>For your business</h2>
+<p class="note">Change the business, the names and the numbers to your own.</p>
+<article><h3>1. A website that moves as you scroll</h3><p>Ours is a tailor. Works for anything that can be taken apart or put together: change the five steps.</p><div class="prompt">Build a luxury website for my business where the whole page is one film that plays as you scroll.
+
+Business: Ahlgren &amp; Vale, a tailor that makes one suit at a time by hand
+What a visitor should do: book a fitting
+
+Almost black room, one warm golden light from above, a dark polished floor that mirrors a little, fine dust in the light. One garment floats in the middle of the screen, worn by nobody, and the scroll moves the camera and the cloth. Scrolling back plays it backwards.
+1. A white shirt floats, glowing softly from the inside, sleeves hanging with real folds, slowly turning, beside a large serif headline
+2. The shirt comes apart into its pattern pieces: collar, cuffs, sleeves, front and back float away from each other, with the seams as thin golden threads
+3. Dark wool pieces fly in from the darkness and close around the shirt: a suit jacket builds itself, lapels, shoulders, sleeves, pockets, and golden thread stitches it together in front of you
+4. The camera glides in close: the weave of the wool, a horn button, a stitched buttonhole, the silk lining
+5. The finished suit with shirt and tie stands in the light, and the booking button appears
+
+The garments must be modelled as soft, believable cloth: smooth curved surfaces with thickness, folds, a fine fabric texture and a soft sheen at the edges, never boxes or flat cards. Elegant serif type, small gold details, a lot of dark space. The movement must feel slow, smooth and heavy. Use three.js from a CDN, everything else in one HTML file, no other outside files. Model everything yourself from shapes and curves, no downloaded models or pictures. Physically based materials, an environment you generate yourself for the reflections, soft shadows, filmic tone mapping and a light bloom. It must run smoothly on a phone: merge or instance what repeats.</div><button type="button" data-copy aria-label="Copy: 1. A website that moves as you scroll">Copy</button></article>
+<article><h3>6. Slides for your investors</h3><p>The project and its numbers are made up. Put in your own notes, as messy as they are.</p><div class="prompt">Turn these notes into a presentation for investors.
+
+Notes:
+Project Northlight. we buy + upgrade 14 old harbour warehouses in northern europe -&gt; solar roofs, batteries, rented out as cold storage. raising $240 million. total project 600m, rest is bank loans 360m. bought 5 already, 92 million spent. rent today $31m a year, after upgrade 78m. 11 of 14 tenants have signed, 12 yr contracts. target return 14% a year, hold 7 yrs, then sell. money back to investors: 240 in -&gt; 600 out (2.5x). risks: interest rates, building delays, energy price. we put in 20m ourselves. closing 30 june. ask: commit by 15 may, smallest ticket 5m
+
+Who it is for: people who manage large sums and see ten of these a week
+What I want: a meeting
+
+Twelve slides, 16:9. Each has one short statement as its title and one strong picture of the number or the idea, drawn by you as SVG: charts that fill the slide, a map of the harbours, a warehouse cut open, the flow of the money from 240 to 600, a timeline over seven years. It should look like a top investment firm made it: dark ink blue, warm white and one gold, large figures, fine lines, generous space, every slide with its own composition. Only use numbers from my notes, and check that they fit together. Say on the last slide that this is an example. One HTML file with all slides under each other, each 1280 by 720.</div><button type="button" data-copy aria-label="Copy: 6. Slides for your investors">Copy</button></article>
+<article><h3>9. An app that edits your videos</h3><p>Runs in Chrome. Your clips stay on your computer.</p><div class="prompt">Build me my own video editing app that runs in the browser.
+
+It must really work: I drop in video clips from my computer, and they land on a timeline with small pictures from the clip. I can drag them into another order, trim both ends, split at the playhead, change the speed, and add text with a few ready-made styles that move. Under the clips is a track for music, with its waveform. Space plays and stops, and the preview always shows what the finished film looks like, 9:16 or 16:9. One button exports the film as a video file.
+
+Dark, calm and professional, like an expensive program: the media on the left, the large preview to the right, the timeline along the whole bottom with coloured tracks, smooth zoom, and a playhead I can drag. One HTML file, no outside files, nothing is uploaded anywhere. Plan the code for playing several clips after each other carefully, and handle files that can&#x27;t be read.</div><button type="button" data-copy aria-label="Copy: 9. An app that edits your videos">Copy</button></article>
+</section>
+<section id="s3"><h2>For you and your family</h2>
+<article><h3>4. Your home, designed in 3D</h3><p>Measure your own rooms, or try a photo of your floor plan instead of the list (we only tested the list). We made ours with Claude Opus 5.6, not in Claude 3D Builds. There we have only tried one small, simple room.</p><div class="prompt">Turn my floor plan into a 3D home I can look around in, with the interior designed for me.
+
+My floor plan, in metres, drawn from above. Outer walls 12 wide and 9 deep.
+- Living room with open kitchen: the whole left side, 7 by 9. Large windows to the south and west. The kitchen lies along the north wall, with an island
+- Bedroom: bottom right, 5 by 4, window to the east
+- Bathroom: in the middle of the right side, 5 by 2
+- Study: top right, 5 by 3, window to the east
+- The front door is on the north wall, between the kitchen and the study
+
+Style: warm and calm, like a home in an interior design magazine. Oak floor in herringbone, walls in warm white and one in deep green, a large sofa with cushions and a throw, a stone coffee table, a long dining table with six chairs, a marble island with three stools and hanging lamps, shelves with books and vases, rugs, curtains, plants, art on the walls. Every room fully furnished.
+
+It opens as a small film:
+1. The floor plan lies there as an architect&#x27;s drawing, with thin lines and measurements
+2. The walls grow up out of the lines, the floor is laid, and the furniture drops into place room by room, with a small bounce
+3. The camera glides round the whole home from above, like a doll&#x27;s house without a roof, in low afternoon sun that falls through the windows and across the floor
+
+Then I can turn it with a finger, tap a room to fly into it at eye level, switch between day and evening, when the lamps are lit, and change between three styles: Warm, Dark and Nordic. Put the film in a function film(t), with t in seconds from 0 to 10, so that each moment can be drawn again exactly, and play it at the start. Use three.js from a CDN, everything else in one HTML file, no other outside files. Model everything yourself from shapes and curves, no downloaded models or pictures. Physically based materials, an environment you generate yourself for the reflections, soft shadows, filmic tone mapping and a light bloom. It must run smoothly on a phone: merge or instance what repeats.</div><button type="button" data-copy aria-label="Copy: 4. Your home, designed in 3D">Copy</button></article>
+<article><h3>5. A dashboard for all your money</h3><p>It starts with example numbers. It is an overview, not financial advice. Don&#x27;t paste account numbers or passwords into a chat.</p><div class="prompt">Build me a dashboard for my own money that I can open on my phone and my computer.
+
+Everything in one view: what I am worth in total and how it has grown, what came in and went out this month, my investments, and how far it is to my goal.
+- Net worth, very large, with a curve over three years that I can drag a finger along
+- Investments: funds, shares, property and cash, with value, change and share of the whole
+- Income from salary, a side business and dividends
+- Expenses by kind, this month against my budget, with what stands out marked
+- A goal: financially free at 55. A slider for how much I save each month moves the curve and the year at once
+- What to look at this week: three short, concrete points worked out from my own numbers
+
+Use made-up but believable numbers for a person who earns well and has invested for ten years, in dollars, so that everything adds up: the parts must equal the total everywhere. Say &quot;Example numbers&quot; in small text. Let me change every number, import my bank&#x27;s CSV file, and keep everything on my own device.
+
+It should look like an expensive private bank made it: deep dark background, fine lines, one glowing green for growth and a warm gold, large clear figures that roll to their value, curves that draw themselves. It fills a phone beautifully in one upright screen, 9:16, and becomes a wide overview on a computer. One HTML file, no outside files.</div><button type="button" data-copy aria-label="Copy: 5. A dashboard for all your money">Copy</button></article>
+<article><h3>7. A recipe app for your family</h3><p>Change the names and what each of you can&#x27;t eat. To use it together you need a paid plan: open the app in Claude, press Share, and invite each person by email. They need a Claude account. Always check the packet yourself if someone has an allergy.</p><div class="prompt">Build my family an app for our recipes and our shopping list that we all use together on our own phones.
+
+The family: Anna, Erik, Maja (14) and Leo (9). Leo can&#x27;t have nuts. Maja doesn&#x27;t eat meat. We are four at the table, six on Sundays.
+
+- This week: a dinner for every day, drawn as a large, tempting picture of the dish. Everyone votes with a heart, and the dish with the most votes moves up. Drag a dish to another day
+- Recipes: add our own, choose how many we are and the amounts follow, and show clearly who a dish doesn&#x27;t suit and what to swap
+- Shopping: one tap on &quot;Shop for the week&quot; adds up everything from the week&#x27;s dinners, sorted by where it stands in the shop. Everyone sees the same list, and a small face shows who ticked what
+- Cooking: one step at a time in large text, with timers, for wet hands
+- Each person has a colour and a face. Show live what the others just did: &quot;Maja added avocado&quot;
+
+Make it as an artifact with shared storage, so that everyone I invite sees and changes the same list. Where that storage is missing, keep the data in the browser and let two open windows follow each other.
+
+Ten dinners from the start, with real amounts and steps. Draw every dish yourself as a rich picture seen from above: bowls, steam, herbs, colours you get hungry from, no emoji. Warm and playful, large buttons, something a nine-year-old understands at once and a parent wants on the phone. Upright phone screen first, and it must also work on a tablet in the kitchen. One HTML file, no outside files.</div><button type="button" data-copy aria-label="Copy: 7. A recipe app for your family">Copy</button></article>
+<article><h3>8. A quiz for your next exam</h3><p>Change the subject. Check the answers against your own book.</p><div class="prompt">Make me a quiz for my biology exam about the human heart that I can play on my phone.
+
+Ten questions, from easy to hard. Draw one large, beautiful picture of the heart yourself as SVG, cut open so that the four chambers, the valves and the large vessels can be seen, in the colours of a good anatomy book, and let it beat. Use it in every question: the part that is asked about glows, the blood flows along its real way, or I tap the right place in the picture. After each answer, show in the picture why it was right or wrong, with one sentence.
+
+Count my points, show my streak, and end with the parts I should read again. The questions and the answers change order each time. Upright screen, one HTML file, no outside files. Check every fact twice.</div><button type="button" data-copy aria-label="Copy: 8. A quiz for your next exam">Copy</button></article>
+</section>
+<section id="s4"><h2>For fun</h2>
+<article><h3>2. A 3D game for your phone: the motorbike</h3><p>Leave it alone for three seconds and it plays by itself.</p><div class="prompt">Build a 3D game I can play on my phone with one thumb: a motorbike chase through a rainy neon city at night.
+
+Drag left and right to weave through the traffic. The bike leans into the turns. Near misses give points and a short slow motion. Every 20 seconds the city changes: tunnel, bridge over the water, market street. The score is large at the top.
+
+Make it look like a big game: a well modelled bike and rider seen from low behind, wet asphalt that mirrors the signs, rain streaks, spray from the wheels, tall buildings with hundreds of lit windows and big signs with made-up symbols, steam, flying light trails, cars with glowing lamps. The camera shakes a little with speed and leans with the turns. When nobody has touched the screen for three seconds, the game drives itself and plays well, as a demo. Upright screen. Use three.js from a CDN, everything else in one HTML file, no other outside files. Model everything yourself from shapes and curves, no downloaded models or pictures. Physically based materials, a studio environment you generate yourself for the reflections, soft shadows, filmic tone mapping and a light bloom. It must run smoothly on a phone: merge or instance what repeats.</div><button type="button" data-copy aria-label="Copy: 2. A 3D game for your phone: the motorbike">Copy</button></article>
+<article><h3>2. A 3D game for your phone: the dragon</h3><p>The second phone in the video.</p><div class="prompt">Build a 3D game I can play on my phone with one thumb: I am a dragon flying through mountain valleys at sunset.
+
+Drag to steer. The dragon follows the thumb with weight: it banks in the turns, its wings beat when it climbs and lie still when it dives, and its long tail follows. Fly through glowing rings to go faster, skim the river to throw up spray, and breathe fire at floating lanterns with a tap. The score is large at the top.
+
+Make it look like a big game: a well modelled dragon seen from behind and above, endless valleys with snow on the peaks, forests, a river that mirrors the sky, waterfalls, low clouds to fly through, birds, long warm light and haze in the distance. The camera leans with the turns and pulls back with speed. When nobody has touched the screen for three seconds, the game flies itself and plays well, as a demo. Upright screen. Use three.js from a CDN, everything else in one HTML file, no other outside files. Model everything yourself from shapes and curves, no downloaded models or pictures. Physically based materials, a studio environment you generate yourself for the reflections, soft shadows, filmic tone mapping and a light bloom. It must run smoothly on a phone: merge or instance what repeats.</div><button type="button" data-copy aria-label="Copy: 2. A 3D game for your phone: the dragon">Copy</button></article>
+<article><h3>3. An animated video</h3><p>Plays in your browser. Ask Claude for a button that saves it as a video file.</p><div class="prompt">Make an animated video, 1080 by 1920, 12 seconds long, that loops: a steel marble runs through an impossible machine.
+
+The camera follows the marble closely the whole way, without a cut: it rolls down a brass spiral, drops onto a seesaw that throws it up, lands on a row of piano keys that light up as it crosses them, goes through a glass loop, sets off a row of falling dominoes that race beside it, rides a small lift with turning gears, and falls back into the first spiral.
+
+Materials you want to touch: polished steel, brass, walnut, coloured glass, cream lacquer. Warm studio light with soft shadows, a plain background, a small depth of field. The marble speeds up downhill and slows down uphill, as a real one would. Put the whole film in a function render(t), with t in seconds, so that each moment can be drawn again exactly, and play it in real time. Use three.js from a CDN, everything else in one HTML file, no other outside files. Model everything yourself from shapes and curves, no downloaded models or pictures. Physically based materials, a studio environment you generate yourself for the reflections, soft shadows, filmic tone mapping and a light bloom. It must run smoothly on a phone: merge or instance what repeats.</div><button type="button" data-copy aria-label="Copy: 3. An animated video">Copy</button></article>
+</section>
+<section id="s5"><h2>10. A film scene in 3D</h2>
+<p class="note">This one took a start scene and 8 prompts, sent one at a time. They have their own page, the first link below.</p>
+</section>
+<section><h2>Sources</h2><ul><li><a href="https://chronovox.github.io/plainlyai/lake-drive-prompts/">The 8 prompts for the lake drive</a></li><li><a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">Anthropic: the holiday offer with double usage</a></li><li><a href="https://support.claude.com/en/articles/9547008-share-artifacts">Anthropic: how to share what Claude builds</a></li></ul><p class="note">Checked 2 January 2027.</p></section>
+</main>
+<footer><div class="wide"><a class="mark" href="../"><img src="../media/photo.jpg" alt="" width="40" height="40">Aiden Sinclair</a>
+<p>More ways to make videos with AI: <a href="https://www.instagram.com/plainlyaitips/">Instagram</a> · <a href="https://www.youtube.com/@plainlyaitips">YouTube</a></p>
+<p>Independent, not affiliated with any AI company. This page sets no cookies and collects no email addresses.</p>
+</div></footer>
+<script>
+document.querySelectorAll('.prompt').forEach(function(p){if(p.scrollHeight<400)return;p.classList.add('cut');
+var m=document.createElement('button');m.type='button';m.className='more';m.textContent='Show the whole prompt';m.setAttribute('aria-expanded','false');
+m.addEventListener('click',function(){var c=p.classList.toggle('cut');m.textContent=c?'Show the whole prompt':'Show less';m.setAttribute('aria-expanded',String(!c))});p.after(m)});
+document.querySelectorAll('button[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+var p=b.parentNode.querySelector('.prompt');function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy'},1800)}
+function pick(){p.classList.remove('cut');var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+if(navigator.clipboard){navigator.clipboard.writeText(p.textContent).then(function(){done('Copied')},function(){pick();done('Selected')})}else{pick();done('Selected')}
+})});
+</script>
+</body>
+</html>
